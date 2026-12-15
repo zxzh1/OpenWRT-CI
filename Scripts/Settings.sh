@@ -51,3 +51,9 @@ if [[ "${WRT_TARGET^^}" == *"QUALCOMMAX"* ]]; then
 		echo "qualcommax set up nowifi successfully!"
 	fi
 fi
+
+# 修复 TP-Link TL-7DR7299 v1 的 RTL8372N 复位 GPIO 极性（对齐新版 rtl837x-dsa-driver）
+DTS_7DR7299="target/linux/mediatek/dts/mt7988a-tplink-tl-7dr7299-v1.dts"
+if [ -f "$DTS_7DR7299" ]; then
+  sed -i 's/reset-gpios = <&pio 57 GPIO_ACTIVE_HIGH>;/reset-gpios = <&pio 57 GPIO_ACTIVE_LOW>;/' "$DTS_7DR7299"
+fi
